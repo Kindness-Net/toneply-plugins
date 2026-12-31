@@ -1,0 +1,17 @@
+.DS_Store
+.env
+.env.*
+*.log
+.nsh/
+.toneply-signing/
+*.secret
+*.cert
+*.key
+*.pem
+*.der
+*.p12
+*.pfx
+*.map
+*.tmp
+node_modules/
+v1/.publish-*/

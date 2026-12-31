@@ -1,0 +1,26 @@
+# Toneply 插件仓库
+
+这是 Toneply 的默认音乐来源目录。支持在线仓库的版本在「设置」中打开「插件仓库」后，可从 Kindness-Net 获取目录。选择一个来源，核对版本、联网范围和其他权限，确认后才会下载对应的插件。访问目录和安装包无需 GitHub 账号。
+
+## 可用插件
+
+| 来源 | 版本 | 功能 | 单独下载 |
+| --- | --- | --- | --- |
+| 网易云音乐 | 0.1.0 | 浏览公开曲库。登录与原生播放需要开放平台授权和相应内容权限 | [42.8 KiB](https://raw.githubusercontent.com/Kindness-Net/toneply-plugins/main/v1/packages/bc2b1207ae079d954e3de1a9923f16656d25baa9a5fce2241692c005f9297006.nshpkg) |
+| 酷狗音乐 | 0.1.0 | 浏览榜单、歌单、专辑和歌手，前往酷狗官方页面收听 | [13.0 KiB](https://raw.githubusercontent.com/Kindness-Net/toneply-plugins/main/v1/packages/0042e466b12ddd94f802b239d9da37701a1932e72e556f56ec2bd47ba44a23ca.nshpkg) |
+| QQ 音乐 | 0.1.0 | 浏览榜单、歌单和搜索建议，前往 QQ 音乐官方页面收听 | [14.8 KiB](https://raw.githubusercontent.com/Kindness-Net/toneply-plugins/main/v1/packages/d11a02609305941ad3bce11721e6453e2b89be6d4091a18553599519cd012ed4.nshpkg) |
+
+## 从本机安装
+
+- **单个插件**　选择「从本机安装插件」，打开受信任的 `.nshpkg`。自己的插件也可以通过这个入口安装，文件留在本机。
+- **离线目录**　[下载完整插件仓库](https://raw.githubusercontent.com/Kindness-Net/toneply-plugins/main/v1/Toneply-Plugins.toneplyrepo)，在「导入本地仓库」打开 `.toneplyrepo`，再选择要安装的插件。离线安装后，访问在线曲库仍需网络。
+
+正式版只接受由宿主信任的签发者签名的安装包。安装前请核对来源和权限。插件与宿主在同一进程内运行。源码 ZIP 和开发者自行签名的测试包不能直接装入正式版。
+
+## 提交插件
+
+想让其他人也能发现你的插件，请[提交收录申请](https://github.com/Kindness-Net/toneply-plugins/issues/new)。写明来源标识、版本、可审阅的源码及授权、所需权限和测试步骤。请勿附上账号、密钥或含有个人信息的日志。维护者审核、验证签名并更新目录后，插件才会出现在官方仓库。
+
+## 验证与维护
+
+目录签名、按哈希命名的安装包和离线包可在本地交叉核对。详见[维护说明](MAINTAINERS.md)。
