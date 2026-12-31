@@ -1,6 +1,8 @@
 # Toneply 插件仓库
 
-这是 Toneply 的默认音乐来源目录。支持在线仓库的版本在「设置」中打开「插件仓库」后，可从 Kindness-Net 获取目录。选择一个来源，核对版本、联网范围和其他权限，确认后才会下载对应的插件。访问目录和安装包无需 GitHub 账号。
+这是 Toneply 的默认音乐来源目录。访问目录和安装包无需 GitHub 账号。
+
+在支持在线仓库的版本中，进入「设置」（macOS 为「偏好设置」），在「音乐来源」中打开「插件仓库」。开启「允许联网」后，Toneply 会在打开仓库时读取 Kindness-Net 的签名目录。选择来源，核对版本、联网范围和其他权限，确认后才会下载对应的插件。
 
 ## 可用插件
 
@@ -13,7 +15,9 @@
 ## 从本机安装
 
 - **单个插件**　选择「从本机安装插件」，打开受信任的 `.nshpkg`，也可直接将文件拖入主窗口。自己的插件也可以通过这个入口安装，文件留在本机。
-- **离线目录**　[下载完整插件仓库](https://raw.githubusercontent.com/Kindness-Net/toneply-plugins/main/v1/Toneply-Plugins.toneplyrepo)，在「导入本地仓库」打开 `.toneplyrepo`，再选择要安装的插件。离线安装后，访问在线曲库仍需网络。
+- **离线目录**　[下载完整插件仓库](https://raw.githubusercontent.com/Kindness-Net/toneply-plugins/main/v1/Toneply-Plugins.toneplyrepo)，选择「打开本地仓库」，选取 `.toneplyrepo` 文件或直接将它拖入主窗口，再选择要安装的插件。离线安装后，访问在线曲库仍需网络。
+
+如果单独下载链接无法打开，可[下载整个仓库的 ZIP](https://github.com/Kindness-Net/toneply-plugins/archive/refs/heads/main.zip)。解压后从 `v1/` 选择离线仓库文件。开发模板在 `sdk/` 下。
 
 正式版只接受由宿主信任的签发者签名的安装包。安装前请核对来源和权限。插件与宿主在同一进程内运行。源码 ZIP 和开发者自行签名的测试包不能直接装入正式版。
 
