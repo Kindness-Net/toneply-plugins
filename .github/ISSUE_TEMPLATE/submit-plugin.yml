@@ -1,0 +1,80 @@
+name: 提交音乐来源插件
+description: 申请将新插件或更新版收录到 Toneply 官方仓库。
+title: "[插件收录] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        只想自己安装时，直接在 Toneply 选择本机受信任的 `.nshpkg` 即可。
+        本表单和附件均公开。请先阅读[投稿说明](https://github.com/Kindness-Net/toneply-plugins/blob/main/CONTRIBUTING.md)。
+        请勿提供私钥、令牌、Cookie、账号或带有个人信息的日志。
+  - type: input
+    id: identity
+    attributes:
+      label: 插件名称和来源标识
+      placeholder: 示例曲库 · example
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 版本与构建号
+      description: 更新已有插件时请保留原标识并递增 build。
+      placeholder: 0.1.0 · build 1 · API 1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: playback
+    attributes:
+      label: 播放能力
+      options:
+        - 目录浏览（catalog）
+        - 授权原生播放（native）
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: 功能和源码
+      description: 简述用户能做什么。提供仓库及固定提交链接，或在下方上传源码 ZIP 并写明文件名。
+      placeholder: 支持榜单、搜索和歌单翻页。源码见附件 example-0.1.0.zip。
+    validations:
+      required: true
+  - type: upload
+    id: archive
+    attributes:
+      label: 上传插件源码 ZIP（可选）
+      description: 已提供源码链接可以跳过。上传前排除密钥、账号、个人文件、缓存和构建产物。
+    validations:
+      accept: ".zip"
+      required: false
+  - type: textarea
+    id: rights
+    attributes:
+      label: 许可和内容来源
+      description: 写明代码许可、分发授权及数据来源。提供原生播放时请说明官方接口和授权范围，无需提交凭据。
+    validations:
+      required: true
+  - type: textarea
+    id: permissions
+    attributes:
+      label: 权限与数据处理
+      description: 逐项说明网络域名、方法、路径和其他权限的用途，以及保存的数据和清除方式。没有时填「无」。
+    validations:
+      required: true
+  - type: textarea
+    id: tests
+    attributes:
+      label: 验证步骤
+      description: 写明平台、NSH 版本、构建和测试命令，列出正常操作、离线和取消请求的预期结果。
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: 投稿确认
+      options:
+        - label: 我有权公开这些提交材料并授权分发插件，已排除凭据和个人信息。
+          required: true
+        - label: 我了解公开投稿需要经过审核、构建和签名，提交后不会自动上架。
+          required: true

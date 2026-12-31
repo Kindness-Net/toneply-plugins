@@ -12,14 +12,16 @@
 
 ## 从本机安装
 
-- **单个插件**　选择「从本机安装插件」，打开受信任的 `.nshpkg`。自己的插件也可以通过这个入口安装，文件留在本机。
+- **单个插件**　选择「从本机安装插件」，打开受信任的 `.nshpkg`，也可直接将文件拖入主窗口。自己的插件也可以通过这个入口安装，文件留在本机。
 - **离线目录**　[下载完整插件仓库](https://raw.githubusercontent.com/Kindness-Net/toneply-plugins/main/v1/Toneply-Plugins.toneplyrepo)，在「导入本地仓库」打开 `.toneplyrepo`，再选择要安装的插件。离线安装后，访问在线曲库仍需网络。
 
 正式版只接受由宿主信任的签发者签名的安装包。安装前请核对来源和权限。插件与宿主在同一进程内运行。源码 ZIP 和开发者自行签名的测试包不能直接装入正式版。
 
 ## 提交插件
 
-想让其他人也能发现你的插件，请[提交收录申请](https://github.com/Kindness-Net/toneply-plugins/issues/new)。写明来源标识、版本、可审阅的源码及授权、所需权限和测试步骤。请勿附上账号、密钥或含有个人信息的日志。维护者审核、验证签名并更新目录后，插件才会出现在官方仓库。
+[下载开发模板](https://raw.githubusercontent.com/Kindness-Net/toneply-plugins/main/sdk/Toneply-Music-Source.zip) · [查看插件规范](CONTRIBUTING.md) · [提交收录申请](https://github.com/Kindness-Net/toneply-plugins/issues/new?template=submit-plugin.yml)
+
+在申请表中上传源码 ZIP 或提供固定版本的源码链接。表单和附件公开，请移除凭据和个人资料。维护者审核、验证签名并更新目录后，插件才会出现在官方仓库。只想自己使用时，无需投稿。
 
 ## 验证与维护
 
