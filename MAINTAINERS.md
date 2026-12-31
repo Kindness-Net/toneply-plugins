@@ -5,12 +5,13 @@
 使用 Node.js 22 或更高版本及 NSH 0.12 CLI。脚本只依赖 Node 内置模块。确保 `nsh` 在 PATH 中，或设置 `NSH` 为可执行文件的绝对路径。
 
 ```sh
-node --test tools/catalog.test.mjs
+node --test
 node tools/registry.mjs check
-node tools/registry.mjs check-remote
+node tools/registry.mjs check-remote contents
+node tools/registry.mjs check-remote raw
 ```
 
-前两条命令完全离线。最后一条从官方 HTTPS 前缀匿名获取目录、所有目录内插件和离线包，拒绝重定向并限制读取量，检查线上字节与当前工作副本一致。它是维护者的全量验收命令。客户端平时只读取目录和用户选择的安装包。
+前两条命令完全离线。后两条分别通过 GitHub Contents API 和 Raw 匿名下载目录、目录内的各个插件和离线包，拒绝重定向并限制读取量，检查线上字节与本地一致。省略通道名时默认检查 Contents API。验收命令不自动切换通道，避免遗漏单个端点的故障。客户端平时只读取目录和用户选择的安装包。
 
 ## 更新目录
 
@@ -19,17 +20,20 @@ node tools/registry.mjs check-remote
 
 ```sh
 node tools/registry.mjs stage /path/to/release.toneplyrepo
-node --test tools/catalog.test.mjs
+node --test
 node tools/registry.mjs check
 git status --short
 ```
 
 3. 对照变更更新首页的插件名称、版本、能力和单包链接。需要替换包时递增 build，版本号不能回退。为已有目录缓存保留旧的哈希文件。将新包、完整离线包和目录一起提交。不要手动修改已签名的字节。
-4. 发布到 `main` 后，在同一提交上执行 `node tools/registry.mjs check-remote`。如边缘缓存尚未刷新，核对具体路径和散列，待缓存更新后再验收。
+4. 发布到 `main` 后，在同一提交上分别验收两个下载通道。如边缘缓存尚未刷新，核对具体路径和散列，待缓存更新后再验收。
 
 ## v1 格式
 
-固定前缀为 `https://raw.githubusercontent.com/Kindness-Net/toneply-plugins/main/v1/`。
+两条通道指向同一个公开仓库。每次验收对每个对象发起一次 GET 请求。
+
+- `contents` 使用 `https://api.github.com/repos/Kindness-Net/toneply-plugins/contents/v1/<对象>?ref=main`，并发送 `Accept: application/vnd.github.raw+json` 以获取[文件原始字节](https://docs.github.com/en/rest/repos/contents#get-repository-content)。请留意 [GitHub 匿名访问限额](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api)。
+- `raw` 使用 `https://raw.githubusercontent.com/Kindness-Net/toneply-plugins/main/v1/<对象>`。
 
 | 对象 | 内容 |
 | --- | --- |

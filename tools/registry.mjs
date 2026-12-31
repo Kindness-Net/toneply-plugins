@@ -4,8 +4,9 @@ import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, renameSync
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { download } from "./download.mjs";
 import {
-  archiveName, checkPackage, checkUpgrade, digest, endpoint, maxArchive, maxIndex,
+  archiveName, checkPackage, checkUpgrade, digest, maxArchive, maxIndex,
   maxPackage, nshPublicRoot, packageName, readIndex, splitArchive,
 } from "./catalog.mjs";
 
@@ -68,28 +69,11 @@ function stage(path) {
   }
 }
 
-async function download(name, limit) {
-  const url = new URL(name, endpoint);
-  assert.ok(url.href === endpoint + name && url.href.startsWith(endpoint));
-  const response = await fetch(url, {
-    redirect: "error", credentials: "omit", cache: "no-store", signal: AbortSignal.timeout(30000),
-  });
-  assert.ok(response.status === 200 && response.body, "Failed GET " + name + " (" + response.status + ")");
-  const chunks = [];
-  let size = 0;
-  for await (const chunk of response.body) {
-    size += chunk.byteLength;
-    assert.ok(size <= limit, "Oversized download " + name);
-    chunks.push(chunk);
-  }
-  return Buffer.concat(chunks);
-}
-
-async function check(remote) {
+async function check(channel) {
   const get = async (name, limit) => {
     const localBytes = read(local(name), limit);
-    if (!remote) return localBytes;
-    const bytes = await download(name, limit);
+    if (!channel) return localBytes;
+    const bytes = await download(channel, name, localBytes.length);
     assert.ok(bytes.equals(localBytes), "Remote bytes differ for " + name);
     return bytes;
   };
@@ -105,14 +89,16 @@ async function check(remote) {
   const archive = await get(archiveName, maxArchive);
   assert.ok(Buffer.concat([index, ...packages.map(pkg => pkg.content)]).equals(archive),
     "Offline archive differs from the online index and packages");
-  console.log(remote ? "Remote" : "Local", index.length, "index bytes,", archive.length, "archive bytes", digest(archive));
+  console.log(channel ?? "local", index.length, "index bytes,", archive.length, "archive bytes", digest(archive));
 }
 
 const [command, ...args] = process.argv.slice(2);
 if (command === "stage" && args.length === 1) {
   stage(args[0]);
-} else if (["check", "check-remote"].includes(command) && !args.length) {
-  await check(command === "check-remote");
+} else if (command === "check" && !args.length) {
+  await check();
+} else if (command === "check-remote" && args.length <= 1) {
+  await check(args[0] ?? "contents");
 } else {
-  throw new Error("Usage: node tools/registry.mjs stage <file.toneplyrepo> | check | check-remote");
+  throw new Error("Usage: node tools/registry.mjs stage <file.toneplyrepo> | check | check-remote [contents|raw]");
 }

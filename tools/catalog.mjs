@@ -2,7 +2,6 @@
 import assert from "node:assert/strict";
 import { createHash, createPublicKey, verify } from "node:crypto";
 
-export const endpoint = "https://raw.githubusercontent.com/Kindness-Net/toneply-plugins/main/v1/";
 export const archiveName = "Toneply-Plugins.toneplyrepo";
 export const maxArchive = 16 * 1024 * 1024;
 export const maxPackage = 2 * 1024 * 1024;
