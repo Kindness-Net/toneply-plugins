@@ -8,18 +8,24 @@ export const maxPackage = 2 * 1024 * 1024;
 const maxJSON = 256 * 1024;
 export const maxIndex = 72 + maxJSON;
 const host = "io.github.kiritoxdone.toneply";
+const runtime = "sources";
+const minBuild = 2;
 // Public verification material pinned by Toneply 0.1.0 (src/repositoryKey.ts and nsh.json).
 const publicKey = createPublicKey({
   type: "spki", format: "der",
   key: Buffer.from("MCowBQYDK2VwAyEAjw6XLFmnSxbPhT4LmwycfpNg/KDb2gwD6JEXGkBxMDg=", "base64"),
 });
 export const nshPublicRoot = "gKpxWekeTzC8NlCYKo9PLlnAAJbAroTdi6LoSQdIUO8=";
-const reserved = new Set(["local", "toneply", "file", "blob", "data", "http", "https", "nsh"]);
+const reserved = new Set(["local", "toneply", "file", "blob", "data", "http", "https", "nsh", "constructor", "prototype"]);
 const uint = (n, max) => Number.isSafeInteger(n) && n > 0 && n <= max;
 const text = (s, max) => typeof s === "string" && s.trim().length > 0 && s.length <= max &&
   !/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/.test(s);
 const json = bytes => JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
 export const digest = bytes => createHash("sha256").update(bytes).digest("hex");
+
+function checkBuild(build) {
+  assert.ok(uint(build, 0xffffffff) && build >= minBuild, "Expected source build >= " + minBuild);
+}
 
 export function packageName(hash) {
   assert.equal(typeof hash, "string");
@@ -34,13 +40,24 @@ function indexEnd(bytes) {
   return length + 72;
 }
 
-export function readIndex(bytes) {
+// The CLI always uses the pinned exports. Tests can exercise the same envelope
+// with an ephemeral public key without changing the CLI's trust root.
+export function catalogReader(key) {
+  return {
+    readIndex: bytes => verifyIndex(bytes, key),
+    splitArchive: bytes => unpack(bytes, key),
+  };
+}
+export const { readIndex, splitArchive } = catalogReader(publicKey);
+
+function verifyIndex(bytes, key) {
   assert.equal(indexEnd(bytes), bytes.length, "Unexpected bytes after signed index");
   const body = bytes.subarray(72);
-  assert.ok(verify(null, body, publicKey, bytes.subarray(8, 72)), "Invalid catalog signature");
+  assert.ok(verify(null, body, key, bytes.subarray(8, 72)), "Invalid catalog signature");
   const index = json(body);
   assert.equal(index.format, "toneply.repository.v1");
   assert.equal(index.host, host);
+  assert.equal(index.runtime, runtime, "Incompatible catalog: expected runtime 'sources'");
   assert.ok(Array.isArray(index.entries) && uint(index.entries.length, 64), "Invalid entry count");
   const seen = new Set();
   let size = bytes.length;
@@ -52,7 +69,8 @@ export function readIndex(bytes) {
     assert.ok(["native", "catalog"].includes(item.playback));
     assert.equal(item.api, "1.0");
     assert.match(item.version, /^(?:0|[1-9]\d{0,5})(?:\.(?:0|[1-9]\d{0,5})){2}$/);
-    assert.ok(uint(item.build, 0xffffffff) && uint(item.size, maxPackage), "Invalid build or size");
+    checkBuild(item.build);
+    assert.ok(uint(item.size, maxPackage), "Invalid package size");
     const { hosts, http } = item.capabilities.network;
     assert.ok(Array.isArray(hosts) && Array.isArray(http));
     for (const name of [...hosts, ...http.map(rule => rule.host)]) {
@@ -73,6 +91,7 @@ export function checkPackage(item, bytes) {
   const length = bytes.readUInt32LE(8);
   assert.ok(uint(length, maxJSON) && 12 + length < bytes.length, "Invalid package manifest length");
   const header = json(bytes.subarray(12, 12 + length));
+  checkBuild(header.app.build);
   assert.deepEqual(header.app, {
     id: host + "." + item.key, name: item.name, version: item.version, build: item.build,
   }, "Package identity mismatch");
@@ -80,10 +99,10 @@ export function checkPackage(item, bytes) {
   assert.deepEqual(header.capabilities, item.capabilities, "Permission mismatch");
 }
 
-export function splitArchive(bytes) {
+function unpack(bytes, key) {
   assert.ok(bytes.length <= maxArchive, "Archive exceeds 16 MiB");
   const index = bytes.subarray(0, indexEnd(bytes));
-  const entries = readIndex(index);
+  const entries = verifyIndex(index, key);
   let offset = index.length;
   const packages = entries.map(item => {
     const content = bytes.subarray(offset, offset + item.size);

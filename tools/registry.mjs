@@ -10,8 +10,15 @@ import {
   maxPackage, nshPublicRoot, packageName, readIndex, splitArchive,
 } from "./catalog.mjs";
 
-const dist = fileURLToPath(new URL("../v1/", import.meta.url));
+const dist = fileURLToPath(new URL("../sources", import.meta.url));
 const local = name => join(dist, name);
+
+function directories(create = false) {
+  for (const path of [dist, local("packages")]) {
+    if (create && !existsSync(path)) mkdirSync(path);
+    assert.ok(lstatSync(path).isDirectory(), "Expected a regular directory: " + path);
+  }
+}
 
 function read(path, limit) {
   const stat = lstatSync(path);
@@ -42,11 +49,10 @@ function stage(path) {
   const bytes = read(path, maxArchive);
   const { index, packages } = splitArchive(bytes);
   verifyNSH(packages);
+  directories(true);
   if (existsSync(local("index.tpr"))) {
     checkUpgrade(readIndex(read(local("index.tpr"), maxIndex)), packages.map(pkg => pkg.item));
   }
-  mkdirSync(local("packages"), { recursive: true });
-  assert.ok(lstatSync(dist).isDirectory() && lstatSync(local("packages")).isDirectory());
   for (const pkg of packages) {
     if (existsSync(local(pkg.path))) {
       assert.ok(read(local(pkg.path), maxPackage).equals(pkg.content), "Immutable object changed");
@@ -70,6 +76,7 @@ function stage(path) {
 }
 
 async function check(channel) {
+  directories();
   const get = async (name, limit) => {
     const localBytes = read(local(name), limit);
     if (!channel) return localBytes;

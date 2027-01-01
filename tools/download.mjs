@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { archiveName } from "./catalog.mjs";
 
-const contents = "https://api.github.com/repos/Kindness-Net/toneply-plugins/contents/v1/";
-const raw = "https://raw.githubusercontent.com/Kindness-Net/toneply-plugins/main/v1/";
+const contents = "https://api.github.com/repos/Kindness-Net/toneply-plugins/contents/sources/";
+const raw = "https://raw.githubusercontent.com/Kindness-Net/toneply-plugins/main/sources/";
 
 // Verify each channel independently. Automatic fallback would hide
 // propagation delays and outages during release checks.

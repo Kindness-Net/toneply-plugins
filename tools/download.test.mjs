@@ -1,24 +1,24 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { readFileSync } from "node:fs";
-import { archiveName, packageName, readIndex } from "./catalog.mjs";
+import { archiveName, digest, packageName } from "./catalog.mjs";
 import { download } from "./download.mjs";
 
-const index = readFileSync(new URL("../v1/index.tpr", import.meta.url));
-const pkg = packageName(readIndex(index)[0].sha256);
+const index = Buffer.from("test index");
+const pkg = packageName(digest(Buffer.from("test package")));
 for (const channel of ["contents", "raw"]) {
   test(channel + " serves only the fixed repository and sends no credentials", async () => {
     for (const name of ["index.tpr", pkg, archiveName]) {
-      const expected = readFileSync(new URL("../v1/" + name, import.meta.url));
+      const expected = Buffer.from("test data for " + name);
       const bytes = await download(channel, name, expected.length, async (url, options) => {
         assert.equal(options.credentials, "omit");
         assert.equal(options.redirect, "error");
+        assert.equal(options.cache, "no-store");
         assert.ok(options.signal instanceof AbortSignal);
         if (channel === "contents") {
-          assert.equal(url, "https://api.github.com/repos/Kindness-Net/toneply-plugins/contents/v1/" + name + "?ref=main");
+          assert.equal(url, "https://api.github.com/repos/Kindness-Net/toneply-plugins/contents/sources/" + name + "?ref=main");
           assert.deepEqual(options.headers, { Accept: "application/vnd.github.raw+json" });
         } else {
-          assert.equal(url, "https://raw.githubusercontent.com/Kindness-Net/toneply-plugins/main/v1/" + name);
+          assert.equal(url, "https://raw.githubusercontent.com/Kindness-Net/toneply-plugins/main/sources/" + name);
           assert.equal(options.headers, undefined);
         }
         return new Response(expected);
@@ -31,7 +31,7 @@ for (const channel of ["contents", "raw"]) {
 test("invalid endpoints and paths are rejected before any request", async () => {
   let count = 0;
   const fail = () => { ++count; throw new Error("unexpected request"); };
-  for (const name of ["../index.tpr", "https://example.invalid/file", pkg + "?ref=other", pkg.toUpperCase()]) {
+  for (const name of ["../index.tpr", "v1/index.tpr", "https://example.invalid/file", pkg + "?ref=other", pkg.toUpperCase()]) {
     await assert.rejects(download("raw", name, 1, fail), /Unexpected registry path/);
   }
   await assert.rejects(download("other", "index.tpr", 1, fail), /Unknown download channel/);
