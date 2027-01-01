@@ -6,11 +6,15 @@
 
 ## 可用插件
 
+点击来源名称可查看独立的公开源码仓库。安装包按签名目录单独发布，源码主分支可能包含尚未发布的改动。
+
 | 来源 | 版本 | 功能 | 单独下载 |
 | --- | --- | --- | --- |
-| 网易云音乐 | 0.1.0 | 浏览公开曲库。登录与原生播放需要开放平台授权和相应内容权限 | [42.8 KiB](https://raw.githubusercontent.com/Kindness-Net/toneply-plugins/main/v1/packages/bc2b1207ae079d954e3de1a9923f16656d25baa9a5fce2241692c005f9297006.nshpkg) |
-| 酷狗音乐 | 0.1.0 | 浏览榜单、歌单、专辑和歌手，前往酷狗官方页面收听 | [13.0 KiB](https://raw.githubusercontent.com/Kindness-Net/toneply-plugins/main/v1/packages/0042e466b12ddd94f802b239d9da37701a1932e72e556f56ec2bd47ba44a23ca.nshpkg) |
-| QQ 音乐 | 0.1.0 | 浏览榜单、歌单和搜索建议，前往 QQ 音乐官方页面收听 | [14.8 KiB](https://raw.githubusercontent.com/Kindness-Net/toneply-plugins/main/v1/packages/d11a02609305941ad3bce11721e6453e2b89be6d4091a18553599519cd012ed4.nshpkg) |
+| [网易云音乐](https://github.com/Kindness-Net/toneply-plugin-netease) | 0.1.0 | 浏览公开曲库。账号登录和原生播放需要厂商应用与相应曲目授权，实播待验证 | [42.8 KiB](https://raw.githubusercontent.com/Kindness-Net/toneply-plugins/main/v1/packages/bc2b1207ae079d954e3de1a9923f16656d25baa9a5fce2241692c005f9297006.nshpkg) |
+| [酷狗音乐](https://github.com/Kindness-Net/toneply-plugin-kugou) | 0.1.0 | 浏览榜单、歌单、专辑和歌手，前往酷狗官方页面收听 | [13.0 KiB](https://raw.githubusercontent.com/Kindness-Net/toneply-plugins/main/v1/packages/0042e466b12ddd94f802b239d9da37701a1932e72e556f56ec2bd47ba44a23ca.nshpkg) |
+| [QQ 音乐](https://github.com/Kindness-Net/toneply-plugin-qqmusic) | 0.1.0 | 浏览榜单、歌单和搜索建议，前往 QQ 音乐官方页面收听 | [14.8 KiB](https://raw.githubusercontent.com/Kindness-Net/toneply-plugins/main/v1/packages/d11a02609305941ad3bce11721e6453e2b89be6d4091a18553599519cd012ed4.nshpkg) |
+
+网易云插件 0.1.0 build 1 的「接入指南」会打开个人开发者页面。需要接入播放服务的厂商请参阅[插件授权说明](https://github.com/Kindness-Net/toneply-plugin-netease#在线播放与授权)。
 
 ## 从本机安装
 
