@@ -2,9 +2,15 @@
 
 如果你只想安装已有插件，请回到[本机安装说明](README.md#从本机安装)。向官方目录投稿会公开申请内容和附件。
 
-## 跑通示例
+## 独立音源
 
-下载 [Toneply 音乐来源模板](https://raw.githubusercontent.com/Kindness-Net/toneply-plugins/main/sdk/Toneply-Music-Source.zip)，解压后进入 `music-source`。模板包含可运行的 `Plugin.tsx`、类型声明、清单、测试和本地签名演练说明。它只查询三条虚构记录，不请求权限，不依赖 Toneply 源码。
+[下载独立音源示例](https://raw.githubusercontent.com/Kindness-Net/toneply-plugins/main/sdk/sources/Toneply-Isolated-Source.zip)，解压进入 `source`。用 Node.js 18 或更高版本执行 `node --test test.js` 和 `node build.js`。将生成的 `dist/island.toneplysource` 或 `dist/islandwords.toneplysource` 拖到支持多来源的 Toneply 主窗。前者演示模拟账号、歌单、搜索和播放，后者单独演示歌词匹配。它们不需要任何第三方服务账号。请在安装前核对来源和权限。
+
+示例 ZIP 的 SHA-256 为 `632631721eb936179fc895e5ccd71fb105190fd0ac47e7a0521d7caba5100416`。官方签名目录只分发通过审核的 NSH 插件。独立音源使用隔离的运行环境，通过本机文件安装。
+
+## 签名插件
+
+下载 [Toneply 音乐来源模板](https://raw.githubusercontent.com/Kindness-Net/toneply-plugins/main/sdk/sources/Toneply-Music-Source.zip)，解压后进入 `music-source`。模板包含可运行的 `Plugin.tsx`、类型声明、清单、测试和本地签名演练说明。它只查询三条虚构记录，不请求权限，不依赖 Toneply 源码。
 
 使用 NSH 0.12 CLI 和 TypeScript 7.1.2，先将 `NSH_TSC` 设为本地编译器可执行文件的绝对路径，然后运行以下命令。
 
@@ -13,18 +19,18 @@ nsh --offline check
 nsh --offline test
 ```
 
-模板 SHA-256 为 `6a9acd6b9a647e1a8b75ebcd85d902384ea76561de70e71082c04f23ece5f7ce`。
+模板 SHA-256 为 `842a1ca9b2be077837f85f2fff589e9d69ddf6c76ef9cc4ff159eaa0ebe6c0a0`。
 
 ## 对接 Toneply API 1.0
 
 | 项目 | 要求 |
 | --- | --- |
 | 标识 | `nsh.json` 的 `id` 为 `io.github.kiritoxdone.toneply.<key>`。`key` 以小写字母开头，限 32 位小写字母和数字。保留 `local`、`toneply`、`file`、`blob`、`data`、`http`、`https`、`nsh` |
-| 入口 | `Plugin.tsx` 默认导出激活函数，调用 `api.register(source)`。卸载时调用返回的注销函数。停用时清除计时器、请求和临时会话，允许重复清理 |
-| 目录 | 实现 `toneply.d.ts` 的 `Catalog` 接口。歌曲使用稳定 ID，歌单注明 `source`。仅浏览时声明 `playback: "catalog"`。原生播放需要正式授权和可用接口 |
+| 入口 | `Plugin.tsx` 默认导出激活函数，检查 `api.runtime === "sources"`，在来源对象声明 `runtime: "sources"` 后调用 `api.register(source)`。卸载时调用返回的注销函数。停用时清除计时器、请求和临时会话，允许重复清理 |
+| 目录 | 根据实际能力实现 `toneply.d.ts` 中的可选接口。只提供歌词或封面匹配的来源不需要曲库。歌曲使用稳定 ID，歌单注明 `source`。仅浏览时将收录类型标为 `catalog`。原生播放需要正式授权和可用接口 |
 | 性能 | 按需加载，尊重分页上限。请求前检查 `api.online(key)`，把宿主的 `AbortSignal` 传给异步请求，取消后丢弃过期结果。不要后台轮询 |
 | 权限 | 仅声明必要的域名、HTTPS 方法和路径。说明文件选择、网页打开等权限用途。不要将凭据、临时签名 URL 或个人路径放进返回的元数据 |
-| 发行 | 使用三段式版本号和递增的 `build`。每个 `.nshpkg` 最大 2 MiB。升级时保留来源标识，测试升级、停用与卸载 |
+| 发行 | 使用三段式版本号和递增的 `build`，新目录要求构建号至少为 2。每个 `.nshpkg` 最大 2 MiB。升级时保留来源标识，测试升级、停用与卸载 |
 
 完整的类型和方法签名见模板中的 `toneply.d.ts`，打包流程参见模板 README 和 [NSH 扩展包说明](https://nsh.dev/zh-CN/docs/extensions/)。
 
