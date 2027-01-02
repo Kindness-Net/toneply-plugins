@@ -23,6 +23,19 @@ const text = (s, max) => typeof s === "string" && s.trim().length > 0 && s.lengt
 const json = bytes => JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
 export const digest = bytes => createHash("sha256").update(bytes).digest("hex");
 
+function wildcardHTTPSRule(rule) {
+  if (!rule || typeof rule !== "object" || Array.isArray(rule) || rule.host !== "*") return false;
+  if (rule.scheme !== undefined && rule.schemes !== undefined) return false;
+  if (rule.pathPrefix !== undefined || rule.pathPrefixes !== undefined) return false;
+  const keys = Object.keys(rule);
+  if (!keys.every(k => k === "host" || k === "methods" || k === "scheme" || k === "schemes" || k === "port")) return false;
+  if (!Array.isArray(rule.methods) || rule.methods.length !== 3 ||
+      rule.methods[0] !== "GET" || rule.methods[1] !== "HEAD" || rule.methods[2] !== "POST") return false;
+  const schemes = rule.schemes !== undefined ? rule.schemes : rule.scheme !== undefined ? [rule.scheme] : [];
+  if (!Array.isArray(schemes) || schemes.length !== 1 || schemes[0] !== "https") return false;
+  return rule.port === 443;
+}
+
 function checkBuild(build) {
   assert.ok(uint(build, 0xffffffff) && build >= minBuild, "Expected source build >= " + minBuild);
 }
@@ -73,7 +86,15 @@ function verifyIndex(bytes, key) {
     assert.ok(uint(item.size, maxPackage), "Invalid package size");
     const { hosts, http } = item.capabilities.network;
     assert.ok(Array.isArray(hosts) && Array.isArray(http));
-    for (const name of [...hosts, ...http.map(rule => rule.host)]) {
+    for (const name of hosts) {
+      assert.ok(text(name, 253) && /^(?:\*\.)?[a-z0-9.-]+$/.test(name), "Invalid network host");
+    }
+    for (const rule of http) {
+      if (rule && typeof rule === "object" && rule.host === "*") {
+        assert.ok(wildcardHTTPSRule(rule), "Invalid wildcard HTTP rule");
+        continue;
+      }
+      const name = rule?.host;
       assert.ok(text(name, 253) && /^(?:\*\.)?[a-z0-9.-]+$/.test(name), "Invalid network host");
     }
     packageName(item.sha256);

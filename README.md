@@ -8,11 +8,11 @@
 
 ## 可用插件
 
-新目录使用 `sources` 运行时。当前已发布插件为 `0.1.0 build 3`（需要 Toneply `0.1.2` 及以上版本）。点击来源名称可查看独立的公开源码仓库，源码主分支可能包含尚未发布的改动。
+新目录使用 `sources` 运行时。当前已发布网易云 `0.1.0 build 4`、酷狗 `0.1.0 build 3`、QQ 音乐 `0.1.0 build 3`（需要 Toneply `0.1.2` 及以上版本）。点击来源名称可查看独立的公开源码仓库，源码主分支可能包含尚未发布的改动。
 
 | 来源 | 功能 |
 | --- | --- |
-| [网易云音乐](https://github.com/Kindness-Net/toneply-plugin-netease) | 浏览公开曲库与评论；连接获准的厂商应用并扫码后支持音质选择、逐字/逐行歌词与个人曲库。详见[插件授权说明](https://github.com/Kindness-Net/toneply-plugin-netease#在线播放与授权) |
+| [网易云音乐](https://github.com/Kindness-Net/toneply-plugin-netease) | 浏览公开曲库、榜单与评论，查看逐字歌词与译文；网易云 App 直接扫码后支持音质播放、个人歌单、每日推荐、私人 FM 与播客 |
 | [酷狗音乐](https://github.com/Kindness-Net/toneply-plugin-kugou) | 浏览榜单、歌单、专辑、歌手、有声节目与评论；扫码后支持个人歌单、每日推荐、电台、歌词和音质播放 |
 | [QQ 音乐](https://github.com/Kindness-Net/toneply-plugin-qqmusic) | 浏览榜单、歌单、专辑、歌手与评论；QQ 或微信扫码后支持个人歌单、每日推荐、私人 FM、歌词和音质播放 |
 
@@ -28,9 +28,9 @@
 
 ### 下载单个签名包
 
-[网易云音乐](https://raw.githubusercontent.com/Kindness-Net/toneply-plugins/main/sources/packages/ca8225c88b7a0b8b71625be980e39dfd974621968116324974398520158ccd69.nshpkg) · [酷狗音乐](https://raw.githubusercontent.com/Kindness-Net/toneply-plugins/main/sources/packages/3662032a1fbe63cc3016b3a59bed5a3a4524d264837bbd113f133f67d751ae81.nshpkg) · [QQ 音乐](https://raw.githubusercontent.com/Kindness-Net/toneply-plugins/main/sources/packages/6be3b3ce3acb302bd2130086b21635066c98cdda38633ecda4f976f31b7d1d2f.nshpkg)
+[网易云音乐](https://raw.githubusercontent.com/Kindness-Net/toneply-plugins/main/sources/packages/244db8262d94c5bfe935eb749c9b0f393f304e13c4387e4de059be584fb2b74c.nshpkg) · [酷狗音乐](https://raw.githubusercontent.com/Kindness-Net/toneply-plugins/main/sources/packages/3662032a1fbe63cc3016b3a59bed5a3a4524d264837bbd113f133f67d751ae81.nshpkg) · [QQ 音乐](https://raw.githubusercontent.com/Kindness-Net/toneply-plugins/main/sources/packages/6be3b3ce3acb302bd2130086b21635066c98cdda38633ecda4f976f31b7d1d2f.nshpkg)
 
-完整离线目录的 SHA-256 为 `7ac432d803967bcee65e48f4193c67d9cc6f7fde4dfd71665e36cfb690727951`。三家使用的是同一批签名包。应用会在执行前检查签名和宿主标识。
+完整离线目录的 SHA-256 为 `86df5084159623c25c82a7b0d63b072fe40aa695986a09955b721c0dcf9e1070`。三家使用的是同一批签名包。应用会在执行前检查签名和宿主标识。
 
 ## 旧版 0.1.0 目录
 
