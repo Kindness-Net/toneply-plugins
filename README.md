@@ -8,13 +8,13 @@
 
 ## 可用插件
 
-新目录使用 `sources` 运行时。首批插件为 0.1.0 build 2。点击来源名称可查看独立的公开源码仓库，源码主分支可能包含尚未发布的改动。
+新目录使用 `sources` 运行时。当前已发布插件为 `0.1.0 build 3`（需要 Toneply `0.1.2` 及以上版本）。点击来源名称可查看独立的公开源码仓库，源码主分支可能包含尚未发布的改动。
 
 | 来源 | 功能 |
 | --- | --- |
-| [网易云音乐](https://github.com/Kindness-Net/toneply-plugin-netease) | 浏览公开曲库。账号登录和原生播放需要厂商应用与相应曲目授权，实播待验证。详见[插件授权说明](https://github.com/Kindness-Net/toneply-plugin-netease#在线播放与授权) |
-| [酷狗音乐](https://github.com/Kindness-Net/toneply-plugin-kugou) | 浏览榜单、歌单、专辑和歌手，前往酷狗官方页面收听 |
-| [QQ 音乐](https://github.com/Kindness-Net/toneply-plugin-qqmusic) | 浏览榜单、歌单和搜索建议，前往 QQ 音乐官方页面收听 |
+| [网易云音乐](https://github.com/Kindness-Net/toneply-plugin-netease) | 浏览公开曲库与评论；连接获准的厂商应用并扫码后支持音质选择、逐字/逐行歌词与个人曲库。详见[插件授权说明](https://github.com/Kindness-Net/toneply-plugin-netease#在线播放与授权) |
+| [酷狗音乐](https://github.com/Kindness-Net/toneply-plugin-kugou) | 浏览榜单、歌单、专辑、歌手、有声节目与评论；扫码后支持个人歌单、每日推荐、电台、歌词和音质播放 |
+| [QQ 音乐](https://github.com/Kindness-Net/toneply-plugin-qqmusic) | 浏览榜单、歌单、专辑、歌手与评论；QQ 或微信扫码后支持个人歌单、每日推荐、私人 FM、歌词和音质播放 |
 
 ## 从本机安装
 
@@ -28,9 +28,9 @@
 
 ### 下载单个签名包
 
-[网易云音乐](https://raw.githubusercontent.com/Kindness-Net/toneply-plugins/main/sources/packages/70cbe579215a642660f6bef8a145ea2c2b7e141675d123de0937890129c4238b.nshpkg) · [酷狗音乐](https://raw.githubusercontent.com/Kindness-Net/toneply-plugins/main/sources/packages/122393c62fa16ee146ecd659c20093327c4ceba3f568c8013a8379f952551db4.nshpkg) · [QQ 音乐](https://raw.githubusercontent.com/Kindness-Net/toneply-plugins/main/sources/packages/9cd3f87ba7633a35433cc44b0fca8d0e99bc4d5952a206fe6472f50b2542f0a0.nshpkg)
+[网易云音乐](https://raw.githubusercontent.com/Kindness-Net/toneply-plugins/main/sources/packages/ca8225c88b7a0b8b71625be980e39dfd974621968116324974398520158ccd69.nshpkg) · [酷狗音乐](https://raw.githubusercontent.com/Kindness-Net/toneply-plugins/main/sources/packages/3662032a1fbe63cc3016b3a59bed5a3a4524d264837bbd113f133f67d751ae81.nshpkg) · [QQ 音乐](https://raw.githubusercontent.com/Kindness-Net/toneply-plugins/main/sources/packages/6be3b3ce3acb302bd2130086b21635066c98cdda38633ecda4f976f31b7d1d2f.nshpkg)
 
-完整离线目录的 SHA-256 为 `683f3f3b8a68c4daedfcae1a44c78f876c5b5d1440ffdb28cb5e1a34350653c9`。三家使用的是同一批签名包。应用会在执行前检查签名和宿主标识。
+完整离线目录的 SHA-256 为 `7ac432d803967bcee65e48f4193c67d9cc6f7fde4dfd71665e36cfb690727951`。三家使用的是同一批签名包。应用会在执行前检查签名和宿主标识。
 
 ## 旧版 0.1.0 目录
 
